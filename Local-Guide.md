@@ -13,31 +13,34 @@ Optional:
 
 ## Run
 
-1. **Terminal 1**: run mosquitto (use default settings; can run in any directory)
+1. **Terminal 1** (MQTT): run mosquitto (use default settings; can run in any directory)
 ```sh
 mosquitto
 ```
 
-2. **Terminal 2**: run ARTS (in ```arts/arts-main```)
+2. **Terminal 2** (ARTS): run ARTS (in ```arts/arts-main```)
 ```sh
 cd arts/arts-main
 make run
 ```
 
-3. **Terminal 3**: run runtime manager script (in ```arena-runtime-linux/runtime-benchmarks```)
+3. **Terminal 3** (Manager): run runtime manager script (in ```arena-runtime-linux/runtime-benchmarks```)
 ```sh
 cd arena-runtime-linux/runtime-benchmarks
 python run.py --type PY --host localhost --port 1883 --arts --kwargs host=localhost:1883 --mode profile --script arenatest.py
 ```
 
-4. **Terminal 4**: run the generated runtime.sh script.
+4. **Terminal 4** (Runtime): run the generated runtime.sh script.
 ```sh
 cd arena-runtime-linux/runtime-benchmarks
 chmod +x runtime.sh  # first time only
 ./runtime.sh
 ```
 
-Wait until you see ```[Runtime] Initialization complete.```. If you do not see this, something has gone wrong.
+Wait until you see ```[Runtime] Initialization complete.```. If you do not see this, something has gone wrong. To get a full log, use:
+```
+python run.py --type PY --host localhost --port 1883 --arts --kwargs host=localhost:1883 verbose=5 --mode profile --script arenatest.py
+```
 
 Typical initialization output with default verbose levels (your UUID will be different):
 ```
@@ -57,19 +60,19 @@ Typical initialization output with default verbose levels (your UUID will be dif
 [Runtime] Initialization complete.
 ```
 
-5. **Terminal 3**: return to this terminal and press 'enter'.
+5. **Terminal 3** (Manager): return to this terminal and press 'enter'.
 
 ## Expected Output
 
 Expected output, in order, is:
 
-1. Terminal 3 (manager) should print (with different UUID):
+1. **Terminal 3** (Manager): should print (with different UUID):
 ```
 [Runtime] Creating module on topic realm/proc/control:
 {"object_id": "e27c46ea-34a8-4676-93d7-164825022674", "action": "create", "type": "arts_req", "data": {"type": "module", "parent": {"uuid": "ce9d54a2-001f-4d95-a154-bd2769bd9fe7"}, "uuid": "59011a7e-1ca5-46bf-82d9-d9a4eea2906f", "name": "arenatest.py", "filename": "rustpython.wasm", "filetype": "PY", "args": ["rustpython.wasm", "python-apps/arenatest.py"], "env": ["MQTTH=arena.andrew.cmu.edu", "REALM=realm", "SCENE=test", "NAMESPACE=test", "ARGV="]}}
 ```
 
-2. Terminal 2 (ARTS) should print:
+2. **Terminal 2** (ARTS): should print:
 ```
 Received control message [topic=realm/proc/control]:
 {'object_id': 'e27c46ea-34a8-4676-93d7-164825022674', 'action': 'create', 'type': 'arts_req', 'data': {'type': 'module', 'parent': {'uuid': 'ce9d54a2-001f-4d95-a154-bd2769bd9fe7'}, 'uuid': '59011a7e-1ca5-46bf-82d9-d9a4eea2906f', 'name': 'arenatest.py', 'filename': 'rustpython.wasm', 'filetype': 'PY', 'args': ['rustpython.wasm', 'python-apps/arenatest.py'], 'env': ['MQTTH=arena.andrew.cmu.edu', 'REALM=realm', 'SCENE=test', 'NAMESPACE=test', 'ARGV=']}}
@@ -77,7 +80,7 @@ Response [topic=realm/proc/control/ce9d54a2-001f-4d95-a154-bd2769bd9fe7]:
 {"object_id": "43cf1a19-0fe5-43d3-b798-083e80a6045a", "action": "create", "type": "arts_req", "data": {"type": "module", "uuid": "59011a7e-1ca5-46bf-82d9-d9a4eea2906f", "name": "arenatest.py", "parent": {"uuid": "ce9d54a2-001f-4d95-a154-bd2769bd9fe7"}, "filename": "rustpython.wasm", "filetype": "PY", "apis": ["python:python3"], "args": ["rustpython.wasm", "python-apps/arenatest.py"], "env": ["MQTTH=arena.andrew.cmu.edu", "REALM=realm", "SCENE=test", "NAMESPACE=test", "ARGV="], "channels": [], "peripherals": []}}
 ```
 
-3. Terminal 4 (Runtime) should launch the module:
+3. **Terminal 4** (Runtime): should launch the module:
 ```
 [Module] Creating Module: arenatest.py
 [Module] Launching Module: ./rustpython.wasm
@@ -89,7 +92,7 @@ cannot create /sys/fs/cgroup/cpuset/-1/tasks: Directory nonexistent
 [Module] Running main: rustpython.wasm | argc: 2
 ```
 
-4. After the module finishes initializing, Terminal 2 (ARTS) should begin to log:
+4. **Terminal 2** (ARTS): After the module finishes initializing, should begin to log:
 ```
 [Profile] saving data (n=10)...
 [Profile] saving data (n=20)...
