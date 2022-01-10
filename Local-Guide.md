@@ -59,13 +59,17 @@ Typical initialization output with default verbose levels (your UUID will be dif
 
 5. **Terminal 3**: return to this terminal and press 'enter'.
 
-Terminal 3 (manager) should print (with different UUID):
+## Expected Output
+
+Expected output, in order, is:
+
+1. Terminal 3 (manager) should print (with different UUID):
 ```
 [Runtime] Creating module on topic realm/proc/control:
 {"object_id": "e27c46ea-34a8-4676-93d7-164825022674", "action": "create", "type": "arts_req", "data": {"type": "module", "parent": {"uuid": "ce9d54a2-001f-4d95-a154-bd2769bd9fe7"}, "uuid": "59011a7e-1ca5-46bf-82d9-d9a4eea2906f", "name": "arenatest.py", "filename": "rustpython.wasm", "filetype": "PY", "args": ["rustpython.wasm", "python-apps/arenatest.py"], "env": ["MQTTH=arena.andrew.cmu.edu", "REALM=realm", "SCENE=test", "NAMESPACE=test", "ARGV="]}}
 ```
 
-Terminal 2 (ARTS) should then print:
+2. Terminal 2 (ARTS) should print:
 ```
 Received control message [topic=realm/proc/control]:
 {'object_id': 'e27c46ea-34a8-4676-93d7-164825022674', 'action': 'create', 'type': 'arts_req', 'data': {'type': 'module', 'parent': {'uuid': 'ce9d54a2-001f-4d95-a154-bd2769bd9fe7'}, 'uuid': '59011a7e-1ca5-46bf-82d9-d9a4eea2906f', 'name': 'arenatest.py', 'filename': 'rustpython.wasm', 'filetype': 'PY', 'args': ['rustpython.wasm', 'python-apps/arenatest.py'], 'env': ['MQTTH=arena.andrew.cmu.edu', 'REALM=realm', 'SCENE=test', 'NAMESPACE=test', 'ARGV=']}}
@@ -73,7 +77,7 @@ Response [topic=realm/proc/control/ce9d54a2-001f-4d95-a154-bd2769bd9fe7]:
 {"object_id": "43cf1a19-0fe5-43d3-b798-083e80a6045a", "action": "create", "type": "arts_req", "data": {"type": "module", "uuid": "59011a7e-1ca5-46bf-82d9-d9a4eea2906f", "name": "arenatest.py", "parent": {"uuid": "ce9d54a2-001f-4d95-a154-bd2769bd9fe7"}, "filename": "rustpython.wasm", "filetype": "PY", "apis": ["python:python3"], "args": ["rustpython.wasm", "python-apps/arenatest.py"], "env": ["MQTTH=arena.andrew.cmu.edu", "REALM=realm", "SCENE=test", "NAMESPACE=test", "ARGV="], "channels": [], "peripherals": []}}
 ```
 
-Finally, Terminal 4 (Runtime) should launch the module:
+3. Terminal 4 (Runtime) should launch the module:
 ```
 [Module] Creating Module: arenatest.py
 [Module] Launching Module: ./rustpython.wasm
