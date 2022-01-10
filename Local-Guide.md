@@ -87,10 +87,15 @@ Response [topic=realm/proc/control/ce9d54a2-001f-4d95-a154-bd2769bd9fe7]:
 [Module] Env len: 5 | Dir len: 1
 [Module] sched_deadline: Utilization: 10 | Affinity: -1
 [Module] Command: echo 13841 > /sys/fs/cgroup/cpuset/-1/tasks &
-sh: 1: [Module] sched_setattr: Argument list too long
-cannot create /sys/fs/cgroup/cpuset/-1/tasks: Directory nonexistent
 [Module] Running main: rustpython.wasm | argc: 2
 ```
+
+**NOTE**: if your system does not support ```sched_deadline```, you will also see
+```
+sh: 1: [Module] sched_setattr: Argument list too long
+cannot create /sys/fs/cgroup/cpuset/-1/tasks: Directory nonexistent
+```
+
 
 4. **Terminal 2** (ARTS): After the module finishes initializing, should begin to log:
 ```
