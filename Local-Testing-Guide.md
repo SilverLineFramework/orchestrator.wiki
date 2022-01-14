@@ -1,4 +1,4 @@
-Instructions for local testing of ARTS and the linux runtime.
+Instructions for local testing of ARTS and the linux runtime. See [runtime-benchmarks](https://github.com/conix-center/runtime-benchmarks) for full documentation of available benchmark options, and [arena-runtime-linux](https://github.com/conix-center/arena-runtime-linux) for runtime options.
 
 ## Setup
 
