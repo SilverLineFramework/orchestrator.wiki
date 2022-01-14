@@ -15,19 +15,6 @@ You can use the issue tracker to start discussions, suggestions, etc.
 
 ## Runtime Quick Start Links/Notes
 
-### Linux runtime
-<!-- markdown-link-check-disable-next-line -->
-Start [here](https://github.com/conix-center/arena-runtime-linux) **james_dev branch** . Has intructions to setup; See docs.
-
-Compile python to wasm requires:
- - changes the paho library to use channels
- - new signals to support asyncio
- - python library: no auth, persist over mqtt and "flattened" 
-
-See:
-<!-- markdown-link-check-disable-next-line -->
-https://github.com/conix-center/arena-runtime-linux/blob/james_dev/docs/rustpython.md
-
 ### Python interpreter we use 
 <!-- markdown-link-check-disable-next-line -->
 https://github.com/conix-center/RustPython-for-the-Arena
