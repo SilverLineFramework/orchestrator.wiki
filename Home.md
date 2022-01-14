@@ -34,6 +34,6 @@ Simple runtime, good to learn how to use/get started with WAMR
 <!-- markdown-link-check-disable-next-line -->
 https://github.com/conix-center/arena-runtime-mini
 
-### WAMR (this is the WASM runtime we use as a base for ours)
+### WAMR
 https://github.com/bytecodealliance/wasm-micro-runtime
 
