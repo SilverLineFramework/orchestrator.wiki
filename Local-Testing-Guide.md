@@ -7,6 +7,13 @@ Required Components:
 2. Set up [ARTS](https://github.com/conix-center/arts)
 3. Set up the [Linux Runtime](https://github.com/conix-center/arena-runtime-linux)
 
+Other steps:
+- Create a MQTT Token file (keep blank for local testing):
+```
+cd arena-runtime-linux/runtime-benchmarks
+touch mqtt_pwd.txt
+```
+
 Optional:
 - Compile AOT python in [runtime-benchmarks](https://github.com/conix-center/runtime-benchmarks) sub-repository using ```./aot.sh```.
 - Compile C programs in [runtime-benchmarks](https://github.com/conix-center/runtime-benchmarks) sub-repository using ```./build.sh```.
