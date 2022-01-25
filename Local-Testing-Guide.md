@@ -8,11 +8,12 @@ Required Components:
 3. Set up the [Linux Runtime](https://github.com/conix-center/arena-runtime-linux)
 
 Other steps:
-- Create a MQTT Token file (keep blank for local testing):
+- Create a MQTT Token file:
 ```
 cd arena-runtime-linux/runtime-benchmarks
-touch mqtt_pwd.txt
+echo "test" > mqtt_pwd.txt
 ```
+**NOTE**: we must write some arbitrary contents because there is currently a bug that uses uninitialized memory as the password if ```mqtt_pwd.txt``` is empty.
 
 Optional:
 - Compile AOT python in [runtime-benchmarks](https://github.com/conix-center/runtime-benchmarks) sub-repository using ```./aot.sh```.
